@@ -92,14 +92,17 @@ class App:
         backups = await asyncio.to_thread(autosave.list_backups)
         if (not new_window and not backups and self.settings.startup == "last_project" and last is not None
                 and await self.open_project(last.path)):
+            self.show_startup_disclaimer()
             return
         await self.show_launcher()
         if smoke.requested() is not None:   # 打包后的自检：不打开其他对话框
             page.run_task(self.smoke_test)
             return
-        if backups:
+        if backups:   # 先处理自动备份；使用须知下次启动时再弹出
             from .components.recovery_dialog import RecoveryDialog
             RecoveryDialog(self, backups).show()
+        else:
+            self.show_startup_disclaimer()
 
     async def smoke_test(self) -> None:
         """打包后的自检（见 services/smoke.py）：启动器显示出来以后运行检查，写出结果，然后退出。"""
@@ -467,6 +470,17 @@ class App:
     def open_settings(self, e=None) -> None:
         from .components.settings_dialog import SettingsDialog
         SettingsDialog(self).show()
+
+    def show_startup_disclaimer(self) -> None:
+        """启动时弹出使用须知（免责声明），除非设置中勾选过“启动时不再显示”。"""
+        if not self.settings.hide_disclaimer:
+            from .components.disclaimer_dialog import show_disclaimer
+            show_disclaimer(self, startup=True)
+
+    def open_disclaimer(self, e=None) -> None:
+        """点“使用须知”按钮时弹出免责声明。"""
+        from .components.disclaimer_dialog import show_disclaimer
+        show_disclaimer(self)
 
     def open_about(self, e=None) -> None:
         from .components.about_dialog import show_about

@@ -91,6 +91,7 @@ class Settings:
     startup: str = "launcher"
     recent_limit: int = 5
     language: str = "zh"
+    hide_disclaimer: bool = False   # True：启动时不再弹出“使用须知”（免责声明）
     recent: list[RecentProject] = field(default_factory=list)
     # 计算工具：熔盐配比的预设组成，None 表示使用内置预设（见 GMA.SC.Salts.PRESETS）
     salt_presets: list[dict] | None = None

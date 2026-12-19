@@ -654,6 +654,19 @@ class S:
     ENVIRONMENT = "运行环境"
     COPY_ENVIRONMENT = "复制环境信息"
 
+    # ---------- 使用须知（免责声明） ----------
+    DISCLAIMER_TITLE = "使用须知"
+    DISCLAIMER_OPEN_SOURCE = ("OpenGMA 是开源软件，代码按 GNU AGPL v3（AGPL-3.0-only）发布，目前仍在开发中，"
+                              "源代码公开在 GitHub 上，任何人都可以查看和修改。")
+    DISCLAIMER_NO_WARRANTY = ("本软件按“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性和特定用途适用性的保证。"
+                              "作者不对使用本软件产生的任何结果或损失负责。")
+    DISCLAIMER_CHECK = ("读取的谱图数据、分峰名称、拟合质量与分峰指标、SRIM 损伤（dpa）与注入离子浓度、熔盐配比，"
+                        "以及导出的图片和表格，都可能因为仪器导出格式变化、识别错误、手动输入错误或程序缺陷而不准确。"
+                        "用于论文、报告、实验配料等正式场合之前，请务必自行核对结果的正确性。")
+    DISCLAIMER_DONT_SHOW = "启动时不再显示"
+    DISCLAIMER_ACCEPT_STARTUP = "我已了解，开始使用"
+    DISCLAIMER_ACCEPT = "我已了解"
+
 
 _PLURAL = re.compile(r"\{(\w+):([^{}|]*)\|([^{}]*)\}")
 

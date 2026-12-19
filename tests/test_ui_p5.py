@@ -379,3 +379,35 @@ def test_build_script_finds_program(tmp_path, monkeypatch):
     with open(bundle / "Info.plist", "wb") as f:
         plistlib.dump({"CFBundleExecutable": "OpenGMA"}, f)
     assert script.executable("macos") == bundle / "MacOS" / "OpenGMA"
+
+
+def test_disclaimer_dialog(tmp_path, monkeypatch):
+    """使用须知：三段正文都在；按钮文字分启动时和手动打开；勾选“启动时不再显示”后保存到设置中。"""
+    monkeypatch.setenv("OPENGMA_HOME", str(tmp_path))
+    from GMA.UI.components.disclaimer_dialog import (
+        build_disclaimer,
+        disclaimer_paragraphs,
+    )
+    from GMA.UI.settings import load_settings, save_settings
+
+    saved = []
+    app = SimpleNamespace(p=theme.palette("#146C7E", False), settings=Settings(),
+                          save_settings=lambda: saved.append(save_settings(app.settings)))
+    assert Settings().hide_disclaimer is False
+    assert any("不附带任何明示或暗示的保证" in t for t in disclaimer_paragraphs())
+    assert any("自行核对" in t for t in disclaimer_paragraphs())
+
+    box = build_disclaimer(app, startup=True)
+    texts = [c.value for c in box.content.content.controls if hasattr(c, "value") and isinstance(c.value, str)]
+    assert texts[:3] == disclaimer_paragraphs()
+    assert box.modal is True and box.actions[0].content == strings.S.DISCLAIMER_ACCEPT_STARTUP
+    assert build_disclaimer(app).actions[0].content == strings.S.DISCLAIMER_ACCEPT
+
+    checkbox = box.content.content.controls[-1]
+    assert checkbox.value is False
+    box.actions[0].on_click(None)          # 没勾选：不写设置
+    assert saved == []
+    checkbox.value = True
+    box.actions[0].on_click(None)
+    assert app.settings.hide_disclaimer is True and load_settings().hide_disclaimer is True
+    assert build_disclaimer(app).content.content.controls[-1].value is True

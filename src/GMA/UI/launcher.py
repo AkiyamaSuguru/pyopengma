@@ -65,6 +65,7 @@ class Launcher:
                               self.app.new_window, p),
                 w.icon_button(theme_icon, S.TOGGLE_THEME, self.app.toggle_theme, p),
                 w.icon_button(ft.Icons.SETTINGS_OUTLINED, S.SETTINGS, self.app.open_settings, p),
+                w.icon_button(ft.Icons.GAVEL_ROUNDED, S.DISCLAIMER_TITLE, self.app.open_disclaimer, p),
                 w.icon_button(ft.Icons.INFO_OUTLINE, S.ABOUT, self.app.open_about, p),
             ], spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER))
 

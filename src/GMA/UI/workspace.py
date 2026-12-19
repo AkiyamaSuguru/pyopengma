@@ -169,6 +169,7 @@ class Workspace:
             w.icon_button(ft.Icons.SAVE_OUTLINED, S.SHORTCUT_HINT.format(action=S.SAVE, keys="Ctrl+S"),
                           self.on_save, p),
             w.icon_button(ft.Icons.SETTINGS_OUTLINED, S.SETTINGS, self.app.open_settings, p),
+            w.icon_button(ft.Icons.GAVEL_ROUNDED, S.DISCLAIMER_TITLE, self.app.open_disclaimer, p),
             w.icon_button(ft.Icons.INFO_OUTLINE, S.ABOUT, self.app.open_about, p),
         ], spacing=4, vertical_alignment=ft.CrossAxisAlignment.CENTER)
 

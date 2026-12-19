@@ -659,4 +659,21 @@ EN: dict[str, object] = {
     "HOMEPAGE": "GitHub repository",
     "ENVIRONMENT": "Environment",
     "COPY_ENVIRONMENT": "Copy environment info",
+
+    # ---------- Disclaimer ----------
+    "DISCLAIMER_TITLE": "Before you start",
+    "DISCLAIMER_OPEN_SOURCE": ("OpenGMA is open-source software released under the GNU AGPL v3 (AGPL-3.0-only) "
+                               "and is still under development. Its source code is public on GitHub, "
+                               "and anyone can read and change it."),
+    "DISCLAIMER_NO_WARRANTY": ('It is provided "as is", without warranty of any kind, express or implied, including '
+                               "but not limited to the warranties of merchantability and fitness for a particular "
+                               "purpose. The author is not responsible for any results or losses from its use."),
+    "DISCLAIMER_CHECK": ("Imported spectra, peak names, fit-quality and peak metrics, SRIM damage (dpa) and "
+                         "implanted-ion concentrations, molten salt compositions, and exported figures and tables "
+                         "may be wrong because of changes in instrument export formats, misidentification, manual "
+                         "input errors or bugs. Please check your results yourself before using them in papers, "
+                         "reports, sample preparation or other formal work."),
+    "DISCLAIMER_DONT_SHOW": "Don't show at startup",
+    "DISCLAIMER_ACCEPT_STARTUP": "I understand, start",
+    "DISCLAIMER_ACCEPT": "I understand",
 }

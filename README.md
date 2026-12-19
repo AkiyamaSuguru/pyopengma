@@ -644,8 +644,9 @@ OPEN GMA 是开源软件，代码按 GNU AGPL v3（`AGPL-3.0-only`）发布，�
 
 读取的谱图数据、分峰名称、拟合质量与分峰指标、SRIM 损伤（dpa）与注入离子浓度、熔盐配比，
 以及导出的图片和表格，都可能因为仪器导出格式变化、识别错误、手动输入错误或程序缺陷而不准确。
-用于论文、报告、实验配料等正式场合之前，请务必自行核对结果的正确性。图形界面的“关于”对话框
-中也有这条提醒。
+用于论文、报告、实验配料等正式场合之前，请务必自行核对结果的正确性。图形界面启动时会弹出同样
+内容的“使用须知”，勾选“启动时不再显示”后不再自动弹出，之后可以随时点启动器或工作区右上角的
+“使用须知”按钮再看。
 
 *OPEN GMA is open-source software released under the GNU AGPL v3 (`AGPL-3.0-only`) and is still
 under development. It is provided "as is", without warranty of any kind, express or implied,
