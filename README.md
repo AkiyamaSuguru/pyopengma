@@ -636,6 +636,26 @@ export_excel(project.records.values(), "数据.xlsx", project=project)  # 每条
 - **文档**：使用方法见本 README，开发说明见[开发者手册](#开发者手册)。
 - **其他表征方法的分析**：规划中。
 
+## 免责声明
+
+OPEN GMA 是开源软件，代码按 GNU AGPL v3（`AGPL-3.0-only`）发布，目前仍在开发中。本软件按
+“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性和特定用途适用性的保证；作者不对
+使用本软件产生的任何结果或损失负责。
+
+读取的谱图数据、分峰名称、拟合质量与分峰指标、SRIM 损伤（dpa）与注入离子浓度、熔盐配比，
+以及导出的图片和表格，都可能因为仪器导出格式变化、识别错误、手动输入错误或程序缺陷而不准确。
+用于论文、报告、实验配料等正式场合之前，请务必自行核对结果的正确性。图形界面的“关于”对话框
+中也有这条提醒。
+
+*OPEN GMA is open-source software released under the GNU AGPL v3 (`AGPL-3.0-only`) and is still
+under development. It is provided "as is", without warranty of any kind, express or implied,
+including but not limited to the warranties of merchantability and fitness for a particular
+purpose. The author is not responsible for any results or losses from its use. Imported spectra,
+peak names, fit-quality and peak metrics, SRIM damage (dpa) and implanted-ion concentrations,
+molten salt compositions, and exported figures and tables may be wrong because of changes in
+instrument export formats, misidentification, manual input errors or bugs. Please check your
+results yourself before using them in papers, reports, sample preparation or other formal work.*
+
 ## License
 
 **Only the code is open source.** Everything else (the author's name and personal information, the design and the content) is reserved.
